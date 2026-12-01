@@ -1,0 +1,10 @@
+.setup-venv/
+.venv-kokoro/
+.venv-tts/
+python-runtime/
+.local/
+models/*.onnx
+models/*.bin
+__pycache__/
+*.pyc
+.DS_Store
