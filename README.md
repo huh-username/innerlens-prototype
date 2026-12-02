@@ -1,24 +1,15 @@
-# InnerLens local prototype
+# InnerLens
 
-An interactive, Mac-local prototype: three onboarding answers → editable initial reflection → optional sample Health preview → real recording or WAV import → editable transcript → quote-grounded report and feedback. The AI runs on the Mac. There is no account or API key.
+InnerLens is a privacy-focused companion for understanding your own communication. After three short onboarding questions, you can make a spoken entry about an interaction from your day. InnerLens turns that account into a concise reflection with observations grounded in your words, possible meanings and alternative explanations. You can read or listen to the feedback, correct your starting view and say whether each insight fits.
 
-## Requirements
+## The first release
 
-- macOS on Apple Silicon, Command Line Tools, Python 3 and Git
-- [Ollama for Mac](https://ollama.com/download/mac)
-- Several gigabytes of free disk space for the downloaded models and build tools
+The product is designed as a phone app for short, intentional entries. Its processing can run on the device for users who want stronger privacy. Audio is used for transcription and is not kept as a recording library. Optional Apple Health context can add sleep and heart-rate information when a user connects it. Health signals provide context for reflection and do not establish how someone felt.
 
-## First run
+The first release focuses on whether this journey helps people understand themselves. A standalone recorder, day-long capture and automatic overnight reports belong to a later phase.
 
-```sh
-sh setup.sh
-sh start.sh
-```
+## Explore the experience
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) and keep the Terminal window open while presenting. Setup downloads Qwen3 4B through Ollama, whisper.cpp with its English transcription model, and Kokoro ONNX with the British English `bf_emma` voice. Downloaded models, virtual environments, and build outputs stay local and are excluded from Git.
+The [interactive demo](https://huh-username.github.io/innerlens-presentation/demo/) walks through onboarding, a simulated spoken entry, an insight report and an overall reflection. Its recording, analysis and Health values are illustrative. The [presentation](https://huh-username.github.io/innerlens-presentation/) introduces the product story.
 
-Kokoro speaks the initial reflection and final report. If it is unavailable, the browser's system voice is used. The prototype does not identify multiple speakers. Use a short, permissioned recording in a quiet room for a reliable demo.
-
-Apple Health values are illustrative. The app does not access HealthKit or send those values to the analysis model. Raw audio is held temporarily for transcription; answers, transcripts and feedback are not persisted across server restarts.
-
-The companion [presentation](https://github.com/huh-username/innerlens-presentation) explains the idea in seven short chapters.
+This repository contains the experimental implementation used to explore transcription, analysis and spoken feedback. Downloaded models and generated assets are excluded from Git.
