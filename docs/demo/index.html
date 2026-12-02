@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>InnerLens · Interactive demo</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="enhancements.css?v=2">
+</head>
+<body>
+  <div class="device-frame" aria-label="InnerLens phone app demo">
+  <div class="device-side-button side-left" aria-hidden="true"></div>
+  <div class="device-side-button side-right" aria-hidden="true"></div>
+  <div class="device-island" aria-hidden="true"></div>
+  <main class="app">
+    <header class="topbar"><div class="brand"><span class="brand-mark">◌</span> InnerLens</div><span class="demo-pill">INTERACTIVE DEMO</span></header>
+    <div class="steps" aria-label="Progress"><span class="step active" data-step="welcome"></span><span class="step" data-step="baseline"></span><span class="step" data-step="reflection"></span><span class="step" data-step="health"></span><span class="step" data-step="record"></span><span class="step" data-step="report"></span><span class="step" data-step="overall"></span></div>
+
+    <section id="welcome" class="screen active">
+      <div class="hero-orb"><div class="orb-inner">◌</div></div>
+      <p class="eyebrow">A quieter way to reflect</p>
+      <h1>Live your day.<br><em>Understand yourself</em><br>tomorrow.</h1>
+      <p class="lead">Speak naturally. InnerLens turns your recording into a few grounded reflections, with the moments that support them.</p>
+      <div class="info-card"><span class="icon">✦</span><div><strong>A guided simulation</strong><p>Tap to simulate recording. Edit the sample transcript and explore the report.</p></div></div>
+      <button class="primary" id="start">Begin onboarding <span>→</span></button>
+      <p class="footnote">Record only where it is appropriate and everyone involved knows.</p>
+    </section>
+
+    <section id="reflection" class="screen">
+      <p class="eyebrow">02 / Your starting reflection</p>
+      <h1>A first look, <em>in your words.</em></h1>
+      <p class="lead">This is based only on what you told us. Listen, correct anything that feels off, and use it as context for your first recording.</p>
+      <div class="reflection-card"><div class="reflection-symbol" aria-hidden="true">✦</div><span class="question-number">INITIAL REFLECTION</span><label class="field-label" for="baseline-reflection">Your editable reflection</label><textarea id="baseline-reflection" rows="10"></textarea><div class="playback-row"><button class="playback-button" id="play-baseline" type="button" aria-label="Play initial reflection"><span class="play-icon">▶</span><span class="play-label">Play reflection</span></button><span class="playback-hint">Spoken aloud on this device</span></div></div>
+      <p class="footnote">A starting view, not a psychological assessment.</p>
+      <button class="primary" id="reflection-next">Continue to setup <span>→</span></button>
+    </section>
+
+    <section id="baseline" class="screen">
+      <p class="eyebrow">01 / Your starting point</p>
+      <h1>Tell us how you see yourself.</h1>
+      <p class="lead">Three short answers help give your first report context. This is your view, and you can edit it.</p>
+      <div class="question-card"><span class="question-number" id="question-number">QUESTION 1 OF 3</span><h2 id="question-text"></h2><div id="recording-status" class="recording-status">Ready to record</div><button class="record-button" id="record-answer" aria-label="Start recording"><span class="mic">●</span></button><p class="hint" id="record-hint">Tap to simulate an answer, then tap to finish.</p></div>
+      <label class="field-label" for="answer-text">Your answer <span id="answer-state"></span></label>
+      <textarea id="answer-text" rows="4" placeholder="Your transcription will appear here. You can correct it."></textarea>
+      <div class="action-row"><button class="secondary" id="baseline-back">Back</button><button class="primary" id="baseline-next">Continue <span>→</span></button></div>
+    </section>
+
+    <section id="health" class="screen">
+      <p class="eyebrow">03 / Optional context</p>
+      <h1>Health context, <em>on your terms.</em></h1>
+      <p class="lead">In InnerLens, you can choose whether to connect Apple Health for added context. This demo uses labelled sample values.</p>
+      <div class="health-card"><div class="health-icon">♡</div><div><strong>Apple Health connection</strong><p>Preview only · No HealthKit access</p></div><span class="badge">SAMPLE</span></div>
+      <div class="choice-card"><label><input type="checkbox" id="show-health" checked><span><strong>Show sample Health context in my report</strong><small>Illustrative sleep and heart-rate values, never used to infer how you felt.</small></span></label></div>
+      <button class="primary" id="health-next">Continue <span>→</span></button>
+    </section>
+
+    <section id="record" class="screen">
+      <p class="eyebrow">04 / Your first recording</p>
+      <h1>Explore a <em>sample moment.</em></h1>
+      <p class="lead">Tap the button twice to simulate a recording, then edit the sample transcript.</p>
+      <div class="capture-card"><div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="timer" id="timer">00:00</div><div class="recording-status" id="session-status">Ready when you are</div><button class="record-button big" id="record-session" aria-label="Start recording"><span class="mic">●</span></button><p class="hint" id="session-hint">Tap to simulate recording</p></div>
+      <div class="divider"><span>OR</span></div>
+      <label class="upload"><input id="audio-file" type="file" accept="audio/wav,.wav"><span>↥</span><strong>Import a WAV recording</strong><small>Useful for audio transferred from a standalone recorder.</small></label>
+      <div class="transcript-box hidden" id="transcript-box"><label class="field-label" for="session-transcript">Transcript · editable</label><textarea id="session-transcript" rows="6"></textarea><p class="hint">Check this text before analysing. This browser demo builds an illustrative report from the text shown.</p></div>
+      <button class="primary hidden" id="analyse">Generate my first report <span>→</span></button>
+      <p class="footnote">This is a simulated experience. No microphone access is used.</p>
+    </section>
+
+    <section id="report" class="screen">
+      <p class="eyebrow">05 / Your first reflection</p>
+      <h1>Your entry, <em>in focus.</em></h1>
+      <div class="report-playback"><button class="playback-button" id="play-report" type="button" aria-label="Play report"><span class="play-icon">▶</span><span class="play-label">Play report</span></button><span class="playback-hint">Listen to your reflection</span></div>
+      <p class="lead" id="report-summary"></p>
+      <div id="insight-list"></div>
+      <div id="sample-health-card" class="sample-health"><div class="health-heading"><span>♡ Sample Apple Health context</span><span class="badge">SIMULATED</span></div><div class="metrics"><div><small>Sleep</small><strong>7 h 20 min</strong></div><div><small>Heart rate</small><strong>78 bpm</strong></div></div><p>Illustrative values only. They were not read from Apple Health or used to generate these insights.</p></div>
+      <div class="report-note">These are possibilities based on one recording, not a psychological assessment. Your corrections matter.</div>
+      <button class="primary" id="view-overall">See overall reflection <span>→</span></button>
+      <button class="secondary full" id="start-over">Start another recording</button>
+    </section>
+
+    <section id="overall" class="screen">
+      <p class="eyebrow">06 / Overall reflection</p>
+      <h1>Step back. <em>See the whole.</em></h1>
+      <p class="lead">An illustrative view of this one entry and the starting point you shared.</p>
+      <div class="report-playback"><button class="playback-button" id="play-overall" type="button"><span class="play-icon">▶</span><span class="play-label">Play overview</span></button></div>
+      <div class="overall-card"><span class="question-number">YOUR ENTRY</span><p id="overall-summary"></p></div>
+      <div class="overall-card"><span class="question-number">A THEME TO EXPLORE</span><h2 id="overall-theme"></h2><blockquote id="overall-quote"></blockquote><p id="overall-trigger"></p></div>
+      <div class="overall-card"><span class="question-number">YOUR STARTING POINT</span><p id="overall-baseline"></p></div>
+      <div class="overall-card muted"><span class="question-number">WHAT IS UNCERTAIN</span><p>One entry cannot establish a pattern or explain why you responded this way. More context may change the picture.</p></div>
+      <div class="takeaway"><span class="question-number">A QUESTION TO TAKE AWAY</span><p id="overall-question"></p></div>
+      <div class="overall-feedback"><span>Does this reflection fit?</span><div class="feedback-row"><button type="button">Accurate</button><button type="button">Not accurate</button><button type="button">Unsure</button></div></div>
+      <button class="secondary full" id="overall-back">Back to observations</button>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer>INNERLENS · SIMULATED DEMO</footer>
+  </main>
+  <div class="device-home" aria-hidden="true"></div>
+  </div>
+  <script src="app.js?v=3"></script><script src="mock.js?v=2"></script>
+</body>
+</html>

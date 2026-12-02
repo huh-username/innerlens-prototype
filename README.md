@@ -10,6 +10,6 @@ The first release focuses on whether this journey helps people understand themse
 
 ## Explore the experience
 
-The [interactive demo](https://huh-username.github.io/innerlens-presentation/demo/) walks through onboarding, a simulated spoken entry, an insight report and an overall reflection. Its recording, analysis and Health values are illustrative. The [presentation](https://huh-username.github.io/innerlens-presentation/) introduces the product story.
+The [interactive demo](https://huh-username.github.io/innerlens-prototype/demo/) walks through onboarding, a simulated spoken entry, an insight report and an overall reflection. Its recording, analysis and Health values are illustrative. The [presentation](https://huh-username.github.io/innerlens-presentation/) introduces the product story.
 
 This repository contains the experimental implementation used to explore transcription, analysis and spoken feedback. Downloaded models and generated assets are excluded from Git.
